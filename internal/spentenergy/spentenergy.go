@@ -1,6 +1,7 @@
 package spentenergy
 
 import (
+	"fmt"
 	"time"
 )
 
@@ -13,17 +14,34 @@ const (
 )
 
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
-	// TODO: реализовать функцию
+	if steps <= 0 || weight <= 0 || height <= 0 || duration <= 0 {
+		return 0, fmt.Errorf("все параметры должны быть положительными")
+	}
+	speed := MeanSpeed(steps, height, duration)
+	mins := duration.Minutes()
+	kkal := ((weight * speed * mins) / minInH) * walkingCaloriesCoefficient
+	return kkal, nil
 }
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
-	// TODO: реализовать функцию
+	if steps <= 0 || weight <= 0 || height <= 0 || duration <= 0 {
+		return 0, fmt.Errorf("все параметры должны быть положительными")
+	}
+	speed := MeanSpeed(steps, height, duration)
+	mins := duration.Minutes()
+	kkal := (weight * speed * mins) / minInH
+	return kkal, nil
 }
 
 func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
-	// TODO: реализовать функцию
+	if duration <= 0 || steps <= 0 || height <= 0 {
+		return 0
+	}
+	longDistance := Distance(steps, height)
+	return longDistance / duration.Hours()
 }
 
 func Distance(steps int, height float64) float64 {
-	// TODO: реализовать функцию
+	longStep := height * stepLengthCoefficient / mInKm
+	return float64(steps) * longStep
 }
